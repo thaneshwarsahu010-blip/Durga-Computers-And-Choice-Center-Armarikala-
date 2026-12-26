@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Durga Computers & Choice Center | Digital Catalogue</title>
+<style>
+:root{--navy:#102b46;--gold:#e9b957;--ink:#172536;--muted:#687789;--paper:#f4f6f9;--line:#dce3eb;--green:#16834a}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,"Noto Sans Devanagari",sans-serif}
+header{background:linear-gradient(120deg,#0c2035,#17486b);color:white;padding:28px 18px;text-align:center;border-bottom:5px solid var(--gold)}
+header h1{margin:0;font-size:clamp(25px,5vw,40px);letter-spacing:.5px}header .sub{color:#f4cc79;font-weight:700;margin:7px 0 12px;font-size:clamp(14px,2.5vw,19px)}
+header .services{font-size:13px;line-height:1.8;color:#e6edf5}
+.wrap{max-width:1150px;margin:auto;padding:18px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:4px 0 18px}
+button,.filebtn{border:0;border-radius:9px;padding:11px 14px;font-weight:700;cursor:pointer;font-size:14px}
+.primary{background:var(--navy);color:white}.gold{background:var(--gold);color:#202020}.light{background:white;color:var(--navy);border:1px solid var(--line)}.danger{background:#fff0f0;color:#a12828;border:1px solid #f2caca}
+button:hover,.filebtn:hover{filter:brightness(.96)}
+.section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:12px 0}
+.section-title h2{margin:0;color:var(--navy);font-size:24px}.hint{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 4px 15px #1725360b}
+.photo{height:190px;background:#e8edf3;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#8290a0;font-weight:700;padding:6px}
+.photo img{width:100%;height:100%;object-fit:contain;display:block}
+.cardbody{padding:14px}.card h3{margin:0 0 10px;font-size:19px;color:var(--navy)}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.detail{background:#f5f7fa;border-radius:8px;padding:8px}.detail small{display:block;color:var(--muted);font-size:11px;margin-bottom:3px}.detail b{font-size:14px}
+.price-row{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:10px}
+.price{font-size:21px;font-weight:800;color:var(--green)}.old{font-size:12px;color:var(--muted);text-decoration:line-through}
+.discount{background:#fff5dc;color:#815700;border-radius:7px;padding:5px 8px;font-size:12px;font-weight:700}
+.edit-panel{padding:12px;background:#f7f9fc;border-top:1px solid var(--line)}
+.edit-panel summary{font-weight:700;color:var(--navy);cursor:pointer}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+label{font-size:12px;color:#526174;font-weight:700;display:block}
+input,select,textarea{width:100%;margin-top:4px;padding:9px;border:1px solid #cfd8e3;border-radius:7px;font:inherit;font-size:14px;background:white;color:var(--ink)}
+input[type=file]{padding:6px;font-size:12px}.wide{grid-column:1/-1}
+.tiers{margin-top:12px;padding:10px;background:white;border:1px dashed #cbd5e1;border-radius:8px}
+.tiers h4{margin:0 0 8px;font-size:13px}.tier-row{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin:6px 0}.tier-row button{padding:6px 9px}
+.empty{background:white;padding:28px;text-align:center;border:1px dashed #c5cfda;border-radius:12px;color:var(--muted)}
+footer{background:var(--navy);color:white;text-align:center;padding:18px;margin-top:28px;font-size:14px}
+#notice{color:var(--green);font-size:13px;font-weight:700}
+@media(max-width:520px){.wrap{padding:12px}.fields{grid-template-columns:1fr}.wide{grid-column:auto}.photo{height:170px}.toolbar button,.filebtn{flex:1}.tier-row{grid-template-columns:1fr 1fr auto}}
+@media print{body{background:white}.toolbar,.edit-panel,.hint,.no-print{display:none!important}.wrap{max-width:none;padding:0 10px}.card{break-inside:avoid;box-shadow:none}.grid{grid-template-columns:repeat(3,1fr);gap:9px}.photo{height:125px}header{print-color-adjust:exact;-webkit-print-color-adjust:exact}footer{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header>
+  <h1 contenteditable="true" title="नाम बदलने के लिए यहाँ क्लिक करें">DURGA COMPUTERS & CHOICE CENTER</h1>
+  <div class="sub" contenteditable="true">ONLINE CENTER • PHOTO STUDIO • VAHAN BIMA • PAISA NIKASI</div>
+  <div class="services" contenteditable="true">PHOTO FRAME • PHOTO PRINT • ALBUM • CUSTOMIZED GIFTS • ONLINE SERVICES</div>
+</header>
+<main class="wrap">
+  <div class="toolbar no-print">
+    <button class="primary" onclick="addProduct()">＋ नया प्रोडक्ट जोड़ें</button>
+    <button class="gold" onclick="window.print()">PDF / Print निकालें</button>
+    <button class="light" onclick="exportData()">Catalogue Backup</button>
+    <label class="filebtn light">Backup Import <input type="file" accept="application/json" onchange="importData(event)" hidden></label>
+    <button class="light" onclick="resetDemo()">डेमो वापस लाएँ</button>
+    <span id="notice" aria-live="polite"></span>
+  </div>
+  <div class="section-title">
+    <h2 contenteditable="true">PHOTO STUDIO COLLECTION</h2>
+    <div class="hint">रेट, फोटो और डिस्काउंट बदलने के लिए हर कार्ड में “Edit Details” खोलें।</div>
+  </div>
+  <div id="products" class="grid"></div>
+</main>
+<footer contenteditable="true">DURGA COMPUTERS & CHOICE CENTER • ARMARIKALA</footer>
+<script>
+const starter = [
+ {id:1,name:"Photo Frame",size:"8 × 12 inch",material:"MDF / Acrylic",price:250,image:"",tiers:[{qty:3,discount:5},{qty:5,discount:10}]},
+ {id:2,name:"Baby Photo Frame",size:"12 × 18 inch",material:"MDF",price:450,image:"",tiers:[{qty:2,discount:5},{qty:5,discount:10}]},
+ {id:3,name:"Wedding Album",size:"12 × 18 inch",material:"Premium Sheet",price:800,image:"",tiers:[{qty:2,discount:5},{qty:4,discount:10}]},
+ {id:4,name:"Birthday Photo Frame",size:"12 × 18 inch",material:"Acrylic / MDF",price:500,image:"",tiers:[{qty:2,discount:5},{qty:5,discount:12}]}
+];
+let products = JSON.parse(localStorage.getItem("durgaCatalogue") || "null") || starter;
+let nextId = Math.max(0,...products.map(p=>p.id||0))+1;
+function save(){localStorage.setItem("durgaCatalogue",JSON.stringify(products));notice("बदलाव सेव हो गया ✓");}
+function notice(t){let n=document.getElementById("notice");n.textContent=t;setTimeout(()=>n.textContent="",2500)}
+function money(n){return "₹"+Number(n||0).toLocaleString("en-IN")}
+function bestDiscount(p,qty){return (p.tiers||[]).filter(t=>qty>=Number(t.qty)).sort((a,b)=>b.discount-a.discount)[0]?.discount||0}
+function render(){
+ const root=document.getElementById("products");root.innerHTML="";
+ if(!products.length){root.innerHTML='<div class="empty">अभी कोई प्रोडक्ट नहीं है। “नया प्रोडक्ट जोड़ें” पर क्लिक करें।</div>';return}
+ products.forEach(p=>{
+  const d=bestDiscount(p,1),final=Math.round(Number(p.price||0)*(1-d/100));
+  const card=document.createElement("article");card.className="card";
+  card.innerHTML=`
+   <div class="photo">${p.image?`<img src="${p.image}" alt="${esc(p.name)}">`:"अपनी प्रोडक्ट फोटो यहाँ जोड़ें"}</div>
+   <div class="cardbody">
+    <h3>${esc(p.name)}</h3>
+    <div class="details">
+     <div class="detail"><small>SIZE</small><b>${esc(p.size||"—")}</b></div>
+     <div class="detail"><small>MATERIAL</small><b>${esc(p.material||"—")}</b></div>
+    </div>
+    <div class="price-row"><div><div class="price">${money(final)}</div><div class="old">${d?money(p.price):""}</div></div><span class="discount">${d?d+"% OFF":"Best Price"}</span></div>
+    <div class="hint" style="margin-top:8px">मात्रा चुनकर लागू डिस्काउंट देखें:</div>
+    <div style="display:flex;gap:7px;margin-top:5px"><input aria-label="Quantity" type="number" min="1" value="1" style="max-width:90px" id="qty-${p.id}" oninput="updateQuote(${p.id})"><b id="quote-${p.id}" style="align-self:center;color:#16834a">${money(p.price)}</b></div>
+   </div>
+   <details class="edit-panel no-print"><summary>Edit Details / फोटो / रेट बदलें</summary>
+    <div class="fields">
+     <label>प्रोडक्ट का नाम<input value="${attr(p.name)}" onchange="field(${p.id},'name',this.value)"></label>
+     <label>साइज<input value="${attr(p.size)}" placeholder="जैसे 8 × 12 inch" onchange="field(${p.id},'size',this.value)"></label>
+     <label>मटेरियल<input value="${attr(p.material)}" placeholder="जैसे MDF / Acrylic" onchange="field(${p.id},'material',this.value)"></label>
+     <label>कीमत (₹)<input type="number" min="0" value="${Number(p.price)||0}" onchange="field(${p.id},'price',Number(this.value))"></label>
+     <label class="wide">प्रोडक्ट फोटो अपलोड करें<input type="file" accept="image/*" onchange="photo(${p.id},this)"></label>
+    </div>
+    <div class="tiers"><h4>Quantity Discount (कितने पीस पर कितना % OFF)</h4><div id="tiers-${p.id}"></div>
+     <button class="light" onclick="addTier(${p.id})" type="button">＋ Discount Slab जोड़ें</button>
+    </div>
+    <div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="danger" onclick="removeProduct(${p.id})">यह प्रोडक्ट हटाएँ</button></div>
+   </details>`;
+  root.appendChild(card);renderTiers(p);updateQuote(p.id);
+ });
+}
+function renderTiers(p){const box=document.getElementById("tiers-"+p.id);if(!box)return;box.innerHTML="";
+ (p.tiers||[]).forEach((t,i)=>{let row=document.createElement("div");row.className="tier-row";row.innerHTML=`<label>कम से कम पीस<input type="number" min="1" value="${t.qty}" onchange="tierField(${p.id},${i},'qty',this.value)"></label><label>Discount %<input type="number" min="0" max="100" value="${t.discount}" onchange="tierField(${p.id},${i},'discount',this.value)"></label><button class="danger" type="button" onclick="delTier(${p.id},${i})">×</button>`;box.appendChild(row)});
+ if(!(p.tiers||[]).length)box.innerHTML='<div class="hint">अभी कोई quantity discount नहीं है।</div>';
+}
+function field(id,k,v){let p=products.find(x=>x.id===id);p[k]=v;save();render()}
+function photo(id,input){let f=input.files[0];if(!f)return;if(f.size>5*1024*1024){alert("कृपया 5 MB से छोटी फोटो चुनें।");input.value="";return}let r=new FileReader();r.onload=()=>{let p=products.find(x=>x.id===id);p.image=r.result;save();render()};r.readAsDataURL(f)}
+function addTier(id){let p=products.find(x=>x.id===id);p.tiers=p.tiers||[];p.tiers.push({qty:2,discount:5});save();render()}
+function tierField(id,i,k,v){let p=products.find(x=>x.id===id);p.tiers[i][k]=Number(v);save();render()}
+function delTier(id,i){let p=products.find(x=>x.id===id);p.tiers.splice(i,1);save();render()}
+function addProduct(){products.push({id:nextId++,name:"नया प्रोडक्ट",size:"",material:"",price:0,image:"",tiers:[]});save();render();document.querySelectorAll("details").forEach(d=>d.open=false);document.querySelectorAll("details").item(products.length-1).open=true}
+function removeProduct(id){if(confirm("क्या आप यह प्रोडक्ट हटाना चाहते हैं?")){products=products.filter(p=>p.id!==id);save();render()}}
+function updateQuote(id){let p=products.find(x=>x.id===id);if(!p)return;let q=Math.max(1,Number(document.getElementById("qty-"+id)?.value||1));let d=bestDiscount(p,q);let total=Number(p.price||0)*q*(1-d/100);let el=document.getElementById("quote-"+id);if(el)el.textContent=`${money(total)} कुल (${d}% छूट)`}
+function exportData(){let blob=new Blob([JSON.stringify(products,null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="durga-catalogue-backup.json";a.click();URL.revokeObjectURL(a.href);notice("Backup डाउनलोड हो गया")}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let data=JSON.parse(r.result);if(!Array.isArray(data))throw Error();products=data;nextId=Math.max(0,...products.map(p=>p.id||0))+1;save();render()}catch{alert("यह सही Catalogue Backup फाइल नहीं है।")}};r.readAsText(f);e.target.value=""}
+function resetDemo(){if(confirm("डेमो प्रोडक्ट वापस लाने से मौजूदा सूची बदल जाएगी। जारी रखें?")){products=JSON.parse(JSON.stringify(starter));nextId=5;save();render()}}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function attr(s){return esc(s).replace(/`/g,"&#96;")}
+render();
+</script>
+</body></html>
